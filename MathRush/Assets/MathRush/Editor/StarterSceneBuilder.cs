@@ -76,7 +76,6 @@ namespace MathRush.Editor
             var camera = Camera.main;
             camera.transform.position = new Vector3(0f, 6f, -8f);
             camera.transform.LookAt(new Vector3(0f, 1f, 6f));
-            camera.gameObject.AddComponent<FollowCamera>();
             Empty("Run State - M3").gameObject.AddComponent<RunState>();
 
             for (int number = 1; number <= RunState.GateCount; number++)

@@ -4,6 +4,23 @@ namespace MathRush
 {
     public class FinishLine : MonoBehaviour
     {
-        // TODO M3: finish after ten gate pairs with lives remaining.
+        private bool hasCheckedFinish;
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (hasCheckedFinish || other.GetComponentInParent<RunnerMovement>() == null)
+            {
+                return;
+            }
+
+            GameManager gameManager = GameManager.Instance;
+            if (gameManager == null)
+            {
+                Debug.LogError("FinishLine could not find an active GameManager.", this);
+                return;
+            }
+
+            hasCheckedFinish = gameManager.TryWin();
+        }
     }
 }

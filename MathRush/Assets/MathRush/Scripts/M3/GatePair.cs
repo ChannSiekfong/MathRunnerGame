@@ -15,6 +15,6 @@ namespace MathRush
             gateNumber = number;
         }
 
-        // TODO M3: add question data and evaluate each pair exactly once.
+        // AnswerRow components on the gate triggers handle question data and answers.
     }
 }

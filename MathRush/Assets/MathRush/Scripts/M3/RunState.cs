@@ -1,14 +1,16 @@
-using UnityEngine;
-
 namespace MathRush
 {
-    // M3 owns scoring, lives, and the win/lose rules.
-    public class RunState : MonoBehaviour
+    // Kept as the scene's existing component name; gameplay state lives in GameManager.
+    public class RunState : GameManager
     {
-        public const int GateCount = 10;
-        public const int StartingLives = 3;
-        public const int PointsPerCorrect = 10;
+        protected override void Awake()
+        {
+            base.Awake();
+        }
 
-        // TODO M3: implement scoring, lives, and rules using these agreed values.
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+        }
     }
 }

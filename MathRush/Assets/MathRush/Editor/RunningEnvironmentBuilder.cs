@@ -74,13 +74,14 @@ namespace MathRush.Editor
             if (level == null) level = GameObject.Find("Level");
             if (level == null) throw new System.InvalidOperationException("The level object was not found in Gameplay.");
 
-            Transform cliff = level.transform.Find(EnvironmentName + "/Cliff 1");
-            if (cliff == null) throw new System.InvalidOperationException("The supplied Cliff 1 terrain was not found.");
+            Transform firstTerrainPiece = level.transform.Find(EnvironmentName + "/Cliff 2");
+            if (firstTerrainPiece == null)
+                throw new System.InvalidOperationException("The supplied Cliff 2 terrain was not found. Build the running environment first.");
 
             Transform previous = level.transform.Find(CliffSceneryName);
             if (previous != null) Undo.DestroyObjectImmediate(previous.gameObject);
 
-            Bounds cliffBounds = RenderBounds(cliff.gameObject);
+            Bounds cliffBounds = RenderBounds(firstTerrainPiece.gameObject);
             float grassTop = cliffBounds.max.y;
             float cliffBase = cliffBounds.min.y;
             float waterfallZ = CourseStart + CourseLength * 0.25f;
@@ -228,14 +229,7 @@ namespace MathRush.Editor
 
         static void AddTerrainSurface(Transform parent, Scene scene)
         {
-            GameObject prefab = Load("Cliff 1");
-            Bounds bounds = Measure(prefab);
-            Vector3 scale = new Vector3(22f / bounds.size.x, 1f, (CourseLength + 8f) / bounds.size.z);
-            Vector3 scaledCenter = Vector3.Scale(bounds.center, scale);
-            float centerZ = CourseStart + CourseLength * 0.5f;
-            Vector3 position = new Vector3(-scaledCenter.x, RoadSurfaceY - bounds.max.y * scale.y,
-                centerZ - scaledCenter.z);
-            Place(prefab, parent, scene, position, scale, 0f);
+            Place(Load("Cliff 2"), parent, scene, new Vector3(0f, -4.2f, 30f), new Vector3(1f, 1f, 4f), 0f);
         }
 
         static void AddRoadSurface(Transform parent, Scene scene)

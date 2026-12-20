@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -10,20 +11,32 @@ public class PauseMenu : MonoBehaviour
     public AudioSource musicSource;
     public string mainMenuSceneName = "Main menu";
 
+    [Header("Optional Styled Controls")]
+    public TMP_Text volumeValueText;
+    public TMP_Text muteButtonText;
+    public float volumeStep = 0.1f;
+
     private bool isPaused = false;
+    private float currentVolume = 1f;
+    private bool isMuted = false;
 
     void Start()
     {
         if (pausePanel != null)
             pausePanel.SetActive(false);
 
-        float savedVolume = PlayerPrefs.GetFloat("MusicVolume", 1f);
+        currentVolume = Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", 1f));
+        isMuted = PlayerPrefs.GetInt("IsMuted", 0) == 1;
+
         if (volumeSlider != null)
         {
-            volumeSlider.value = savedVolume;
+            volumeSlider.SetValueWithoutNotify(currentVolume);
+            volumeSlider.onValueChanged.RemoveListener(SetVolume);
             volumeSlider.onValueChanged.AddListener(SetVolume);
         }
-        SetVolume(savedVolume);
+
+        ApplyVolume(currentVolume, isMuted);
+        RefreshVolumeUI();
     }
 
     void Update()
@@ -40,6 +53,10 @@ public class PauseMenu : MonoBehaviour
     public void PauseGame()
     {
         isPaused = true;
+        currentVolume = Mathf.Clamp01(PlayerPrefs.GetFloat("MusicVolume", currentVolume));
+        isMuted = PlayerPrefs.GetInt("IsMuted", isMuted ? 1 : 0) == 1;
+        RefreshVolumeUI();
+
         if (pausePanel != null)
             pausePanel.SetActive(true);
         Time.timeScale = 0f;
@@ -65,13 +82,67 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
+    public void VolumeUp()
+    {
+        isMuted = false;
+        SetVolume(Mathf.Clamp01(Mathf.Round((currentVolume + volumeStep) * 100f) / 100f));
+    }
+
+    public void VolumeDown()
+    {
+        isMuted = false;
+        SetVolume(Mathf.Clamp01(Mathf.Round((currentVolume - volumeStep) * 100f) / 100f));
+    }
+
+    public void ToggleMute()
+    {
+        isMuted = !isMuted;
+        PlayerPrefs.SetInt("IsMuted", isMuted ? 1 : 0);
+        PlayerPrefs.Save();
+        ApplyVolume(currentVolume, isMuted);
+        RefreshVolumeUI();
+    }
+
     public void SetVolume(float volume)
     {
-        if (musicSource != null)
-            musicSource.volume = volume;
-        else
-            AudioListener.volume = volume;
+        currentVolume = Mathf.Clamp01(volume);
+        if (currentVolume > 0.001f)
+        {
+            isMuted = false;
+            PlayerPrefs.SetInt("IsMuted", 0);
+        }
 
-        PlayerPrefs.SetFloat("MusicVolume", volume);
+        PlayerPrefs.SetFloat("MusicVolume", currentVolume);
+        PlayerPrefs.Save();
+        ApplyVolume(currentVolume, isMuted);
+        RefreshVolumeUI();
+    }
+
+    private void ApplyVolume(float volume, bool muted)
+    {
+        float effectiveVolume = muted ? 0f : Mathf.Clamp01(volume);
+        if (musicSource != null)
+            musicSource.volume = effectiveVolume;
+        else
+            AudioListener.volume = effectiveVolume;
+    }
+
+    private void RefreshVolumeUI()
+    {
+        if (volumeSlider != null)
+        {
+            volumeSlider.SetValueWithoutNotify(currentVolume);
+        }
+
+        if (volumeValueText != null)
+        {
+            int percent = Mathf.RoundToInt(currentVolume * 100f);
+            volumeValueText.text = isMuted ? $"Muted ({percent}%)" : $"{percent}%";
+        }
+
+        if (muteButtonText != null)
+        {
+            muteButtonText.text = isMuted ? "Unmute" : "Mute";
+        }
     }
 }

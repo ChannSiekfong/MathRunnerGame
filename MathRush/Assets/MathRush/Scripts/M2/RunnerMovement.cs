@@ -20,6 +20,8 @@ namespace MathRush
         private void Start()
         {
             targetLane = leftLane;
+            float speedMultiplier = Mathf.Clamp(PlayerPrefs.GetFloat("RunnerSpeedMultiplier", 1f), 0.5f, 2f);
+            forwardSpeed *= speedMultiplier;
         }
 
         // Runs every frame.

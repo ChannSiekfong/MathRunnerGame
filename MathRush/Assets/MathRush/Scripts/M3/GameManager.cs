@@ -138,6 +138,15 @@ namespace MathRush
             if (runnerMovement != null)
             {
                 runnerMovement.enabled = false;
+
+                if (!won)
+                {
+                    Animator animator = runnerMovement.GetComponentInChildren<Animator>();
+                    if (animator != null)
+                    {
+                        animator.SetTrigger("Die");
+                    }
+                }
             }
             else
             {

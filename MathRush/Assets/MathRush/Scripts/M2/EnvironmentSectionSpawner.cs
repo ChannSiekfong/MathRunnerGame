@@ -5,7 +5,7 @@ namespace MathRush
     // Copies the current environment section forward when the runner reaches its marker.
     public sealed class EnvironmentSectionSpawner : MonoBehaviour
     {
-        [SerializeField] private float sectionSpacing = 50f;
+        [SerializeField] private float sectionSpacing = 100f;
 
         private bool hasSpawned;
 

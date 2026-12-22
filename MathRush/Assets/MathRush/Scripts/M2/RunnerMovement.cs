@@ -262,6 +262,11 @@ namespace MathRush
             Destroy(trigger.gameObject);
         }
     }
+<<<<<<< HEAD
+<<<<<<< Updated upstream
+=======
+=======
+>>>>>>> origin/main
 }
 
 public sealed class TrackSectionSpawnTrigger : MonoBehaviour
@@ -273,4 +278,9 @@ public sealed class TrackSectionSpawnTrigger : MonoBehaviour
         if (Owner != null && other.GetComponent<MathRush.RunnerMovement>() != null)
             Owner.OnTrackSectionTriggered(this);
     }
+<<<<<<< HEAD
+>>>>>>> Stashed changes
 }
+=======
+}
+>>>>>>> origin/main

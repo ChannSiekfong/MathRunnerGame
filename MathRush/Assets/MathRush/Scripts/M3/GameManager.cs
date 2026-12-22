@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,11 +8,10 @@ namespace MathRush
     {
         public const int GateCount = 10;
         public const int StartingLives = 3;
-        public const int PointsPerCorrect = 1;
+        public const int PointsPerCorrect = 10;
 
         [SerializeField] private RunnerMovement runnerMovement;
         [SerializeField] private TMP_Text scoreText;
-        [SerializeField] private TMP_Text livesText;
 
         public static GameManager Instance { get; private set; }
 
@@ -41,22 +39,7 @@ namespace MathRush
 
             if (scoreText == null)
             {
-                scoreText = FindText("Score");
-            }
-
-            if (scoreText == null)
-            {
                 Debug.LogError("Assign the player's score TextMeshPro component to GameManager.", this);
-            }
-
-            if (livesText == null)
-            {
-                livesText = FindText("Lives");
-            }
-
-            if (livesText == null)
-            {
-                Debug.LogError("Assign the player's lives TextMeshPro component to GameManager.", this);
             }
 
             ResetGameData();
@@ -86,8 +69,7 @@ namespace MathRush
             }
             else
             {
-                Lives = Mathf.Max(0, Lives - 1);
-                UpdateLivesDisplay();
+                Lives--;
             }
 
             QuestionsAnswered++;
@@ -138,20 +120,6 @@ namespace MathRush
             HasWon = false;
             HasLost = false;
             UpdateScoreDisplay();
-            UpdateLivesDisplay();
-        }
-
-        private static TMP_Text FindText(string objectName)
-        {
-            foreach (TMP_Text text in FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
-            {
-                if (string.Equals(text.gameObject.name, objectName, StringComparison.OrdinalIgnoreCase))
-                {
-                    return text;
-                }
-            }
-
-            return null;
         }
 
         private void UpdateScoreDisplay()
@@ -159,14 +127,6 @@ namespace MathRush
             if (scoreText != null)
             {
                 scoreText.text = Score.ToString();
-            }
-        }
-
-        private void UpdateLivesDisplay()
-        {
-            if (livesText != null)
-            {
-                livesText.text = Lives.ToString();
             }
         }
 

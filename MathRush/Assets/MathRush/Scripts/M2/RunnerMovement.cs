@@ -66,4 +66,18 @@ namespace MathRush
             transform.position = position;
         }
     }
+<<<<<<< Updated upstream
+=======
+}
+
+public sealed class TrackSectionSpawnTrigger : MonoBehaviour
+{
+    public MathRush.RunnerMovement Owner;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (Owner != null && other.GetComponent<MathRush.RunnerMovement>() != null)
+            Owner.OnTrackSectionTriggered(this);
+    }
+>>>>>>> Stashed changes
 }

@@ -254,6 +254,7 @@ Transform:
   - {fileID: 622360356737122062}
   m_Father: {fileID: 4408315302694928321}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &36758127286364826
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,6 +3522,8 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+=======
+>>>>>>> origin/main
 --- !u!1 &2936028610060130806
 GameObject:
   m_ObjectHideFlags: 0
@@ -3576,6 +3579,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &2976756150681671640
 GameObject:
   m_ObjectHideFlags: 0
@@ -6674,6 +6678,8 @@ Transform:
   - {fileID: 5805307441762585328}
   m_Father: {fileID: 2272307097021219702}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> origin/main
 --- !u!1 &5273865887032837724
 GameObject:
   m_ObjectHideFlags: 0
@@ -6710,6 +6716,7 @@ Transform:
   - {fileID: 3100000010}
   - {fileID: 3100000012}
   - {fileID: 5872625684709539074}
+<<<<<<< HEAD
   - {fileID: 4237162168922994170}
   - {fileID: 1425779170314880878}
   m_Father: {fileID: 0}
@@ -8862,6 +8869,10 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+=======
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+>>>>>>> origin/main
 --- !u!1 &6696799203424709758
 GameObject:
   m_ObjectHideFlags: 0
@@ -8889,7 +8900,11 @@ Transform:
   m_GameObject: {fileID: 6696799203424709758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+<<<<<<< HEAD
   m_LocalPosition: {x: 0, y: 0, z: 7.56}
+=======
+  m_LocalPosition: {x: 0, y: 0, z: 6}
+>>>>>>> origin/main
   m_LocalScale: {x: 10, y: 6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8926,6 +8941,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d35e8a749390491da4e6b95d3d3e9154, type: 3}
+<<<<<<< HEAD
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathRush.EnvironmentSectionRemover
   sectionSpacing: 100
@@ -9185,6 +9201,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+=======
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MathRush.EnvironmentSectionRemover
+  sectionSpacing: 100
+>>>>>>> origin/main
 --- !u!1 &6899673707595365433
 GameObject:
   m_ObjectHideFlags: 0
@@ -9252,6 +9273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MathRush.EnvironmentSectionSpawner
   sectionSpacing: 100
+<<<<<<< HEAD
 --- !u!1 &6917237927488085480
 GameObject:
   m_ObjectHideFlags: 0
@@ -11869,6 +11891,8 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> origin/main
 --- !u!1001 &57428427643038607
 PrefabInstance:
   m_ObjectHideFlags: 0

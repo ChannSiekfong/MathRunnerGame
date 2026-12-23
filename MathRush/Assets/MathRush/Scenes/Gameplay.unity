@@ -954,7 +954,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c37d2d9aaafee29429d31ff960786f23, type: 3}
+  m_Resource: {fileID: 8300000, guid: 8cb777547e997e64295138f563296d08, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -1683,6 +1683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MathRush.RunState
   runnerMovement: {fileID: 581510860}
   scoreText: {fileID: 0}
+  livesText: {fileID: 0}
 --- !u!4 &1197101220
 Transform:
   m_ObjectHideFlags: 0

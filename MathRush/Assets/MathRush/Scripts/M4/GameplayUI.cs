@@ -2,11 +2,44 @@ using UnityEngine;
 
 namespace MathRush
 {
-    // M4 owns the gameplay UI and audio.
     public sealed class GameplayUI : MonoBehaviour
     {
-        // TODO M4: display the question, score, lives, and result.
-        // TODO M4: add Restart and Main Menu buttons.
-        // TODO M4: add audio later.
+        [SerializeField] private GameObject gameOverPanel;
+
+        [Header("Gate Sound Effects")]
+        [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioClip correctClip;
+        [SerializeField] private AudioClip wrongClip;
+        [SerializeField] private AudioClip gameOverClip;
+
+        private void Start()
+        {
+            if (gameOverPanel != null)
+                gameOverPanel.SetActive(false);
+
+            if (sfxSource == null)
+                sfxSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        public void PlayCorrectSound()
+        {
+            if (sfxSource != null && correctClip != null)
+                sfxSource.PlayOneShot(correctClip);
+        }
+
+        public void PlayWrongSound()
+        {
+            if (sfxSource != null && wrongClip != null)
+                sfxSource.PlayOneShot(wrongClip);
+        }
+
+        public void ShowGameOver()
+        {
+            if (gameOverPanel != null)
+                gameOverPanel.SetActive(true);
+
+            if (sfxSource != null && gameOverClip != null)
+                sfxSource.PlayOneShot(gameOverClip);
+        }
     }
 }

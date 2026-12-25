@@ -14,8 +14,8 @@ namespace MathRush
         public const string SpeedMultiplierPrefKey = "RunnerSpeedMultiplier";
         public const string FullscreenPrefKey = "Fullscreen";
 
-        private static readonly float[] SpeedMultipliers = { 0.8f, 1.0f, 1.25f };
-        private static readonly string[] SpeedLabels = { "Slow (0.8x)", "Normal (1.0x)", "Fast (1.25x)" };
+        private static readonly float[] SpeedMultipliers = { 0.5f, 0.8f, 1.0f, 1.25f };
+        private static readonly string[] SpeedLabels = { "Very Slow (0.5x)","Slow (0.8x)", "Normal (1.0x)", "Fast (1.25x)" };
 
         [Header("Scene Navigation")]
         [SerializeField] private string gameplaySceneName = "Gameplay";

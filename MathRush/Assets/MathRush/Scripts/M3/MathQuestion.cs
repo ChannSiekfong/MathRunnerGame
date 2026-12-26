@@ -195,15 +195,18 @@ public class MathQuestion : MonoBehaviour
 
         hasAnswered = true;
         bool isCorrect = (chooseLeft ? leftAnswer : rightAnswer) == correctAnswer;
+                var ui = FindFirstObjectByType<MathRush.GameplayUI>();
         if (isCorrect)
         {
             score++;
             UpdateScoreDisplay();
+            if (ui != null) ui.PlayCorrectSound();
         }
         else
         {
             lives = Mathf.Max(0, lives - 1);
             UpdateLivesDisplay();
+            if (lives > 0 && ui != null) ui.PlayWrongSound();
         }
 
         Debug.Log(isCorrect ? "Correct!" : "Wrong Answer!");
@@ -242,6 +245,8 @@ public class MathQuestion : MonoBehaviour
         }
 
         Time.timeScale = 0f;
+         var ui = FindFirstObjectByType<MathRush.GameplayUI>();
+         if (ui != null) ui.ShowGameOver();
         Debug.Log("Game over: no lives remaining.", this);
     }
 

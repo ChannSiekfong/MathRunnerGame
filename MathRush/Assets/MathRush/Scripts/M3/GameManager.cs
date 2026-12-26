@@ -44,19 +44,9 @@ namespace MathRush
                 scoreText = FindText("Score");
             }
 
-            if (scoreText == null)
-            {
-                Debug.LogError("Assign the player's score TextMeshPro component to GameManager.", this);
-            }
-
             if (livesText == null)
             {
                 livesText = FindText("Lives");
-            }
-
-            if (livesText == null)
-            {
-                Debug.LogError("Assign the player's lives TextMeshPro component to GameManager.", this);
             }
 
             ResetGameData();

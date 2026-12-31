@@ -6149,7 +6149,6 @@ GameObject:
   - component: {fileID: 2145153161}
   - component: {fileID: 2145153160}
   - component: {fileID: 2145153159}
-  - component: {fileID: 2145153158}
   - component: {fileID: 2145153162}
   - component: {fileID: 2145153163}
   m_Layer: 0
@@ -6159,18 +6158,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2145153158
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2145153157}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7882bb6938ec0564dae2103a593fdb48, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MathRush.FollowCamera
 --- !u!81 &2145153159
 AudioListener:
   m_ObjectHideFlags: 0

@@ -12,8 +12,8 @@ A 3D educational endless runner built in **Unity 3D** for **Windows PC** to help
 ## Quick Links
 
 - **GitHub Repository:** [ChannSiekfong/MathRunnerGame](https://github.com/ChannSiekfong/MathRunnerGame)
-- **Demo Video:** [Google Drive Folder](https://drive.google.com/drive/folders/1RuoGseM3XIJzONstRcO3xJYVVsYwirjk?usp=drive_link)
-- **Windows Build:** [Google Drive Folder](https://drive.google.com/drive/folders/1u6tGTgD5bgJ6qdDsGehnXhQSI_Wr_J_t?usp=drive_link)
+- **Demo Video:** [Google Drive](https://drive.google.com/file/d/10n7AWbqQoE5n0WJ3uTyLAbd09VxBYvQW/view?usp=sharing)
+- **Windows Build:** [Build.zip (Google Drive)](https://drive.google.com/file/d/1VAFm5AhMUde_HsWVrh8oexKEtf3onNti/view?usp=drivesdk)
 
 ---
 

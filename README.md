@@ -12,8 +12,9 @@ A 3D educational endless runner built in **Unity 3D** for **Windows PC** to help
 ## Quick Links
 
 - **GitHub Repository:** [ChannSiekfong/MathRunnerGame](https://github.com/ChannSiekfong/MathRunnerGame)
+- **Project Report:** [Math Challenge Runner Report (Google Docs)](https://docs.google.com/document/d/1B6MlzquoJsQiFwi0T0qtG_6E0JMLwq9U3wnY7UkGhc4/edit?usp=drivesdk)
 - **Demo Video:** [Google Drive](https://drive.google.com/file/d/10n7AWbqQoE5n0WJ3uTyLAbd09VxBYvQW/view?usp=sharing)
-- **Windows Build:** [Build.zip (Google Drive)](https://drive.google.com/file/d/1VAFm5AhMUde_HsWVrh8oexKEtf3onNti/view?usp=drivesdk)
+- **Build Version (Build & Run — Windows PC):** [Build.zip (Google Drive)](https://drive.google.com/file/d/1VAFm5AhMUde_HsWVrh8oexKEtf3onNti/view?usp=drivesdk) — Extract and run `MathRush.exe` (no Unity required)
 
 ---
 
@@ -77,7 +78,7 @@ During development, the project evolved from multiple fixed 10-question levels w
 2. Go to **File → Build Profiles** (or **Ctrl + Shift + B**) and select **Windows, Mac, Linux** (`Windows`).
 3. Confirm `Assets/Scenes/Main menu.unity` (index `0`) and `Assets/MathRush/Scenes/Gameplay.unity` are checked in the scene list.
 4. Click **Build** (or **Build And Run**) and choose an output folder (for example `MathRush/Build/`, which is ignored by `.gitignore`) to generate `MathRush.exe`.
-5. Run `MathRush.exe` directly on Windows, or download the exported build from the **Windows Build** link above.
+5. Run `MathRush.exe` directly on Windows, or download the exported build from the **Build Version (Build & Run — Windows PC)** link above.
 
 > **Note:** Keep all Unity `.meta` files alongside their assets. Do not re-run the **Math Rush → Create Starter Structure** editor utility on existing scenes; edit the scenes directly in Unity.
 
